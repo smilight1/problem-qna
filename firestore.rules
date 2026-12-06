@@ -4,7 +4,7 @@ service cloud.firestore {
 
     // ★ 교사 Google 계정 이메일을 소문자로 적으세요. (js/config.js 의 TEACHER_EMAILS 와 같게)
     function teacherEmails() {
-      return ['teacher@example.com'];
+      return ['smilight2020@gmail.com.com'];
     }
 
     function signedIn() { return request.auth != null; }
