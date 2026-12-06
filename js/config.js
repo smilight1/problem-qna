@@ -16,7 +16,7 @@ export const firebaseConfig = {
 
 // [2] 교사용 화면에 들어올 수 있는 Google 계정 이메일.
 //     firestore.rules 파일의 teacherEmails() 목록에도 똑같이 적어야 합니다.
-export const TEACHER_EMAILS = ["teacher@example.com"];
+export const TEACHER_EMAILS = ["smilight2020@gmail.com"];
 
 // [3] AI 자동 답변 (선택). 사용하려면 README 4단계(Firebase AI Logic + App Check)를 먼저 마치세요.
 export const AI = {
