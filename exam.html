@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합과학2 모의시험</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b2640%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23ffd678%27 font-family=%27sans-serif%27%3E?%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="student exam">
+<header class="top">
+  <div class="brand"><span class="logo">✓</span><div><h1 id="appTitle">통합과학2 모의시험</h1><p id="appSub"></p></div></div>
+  <div class="topright"><a class="ghost btn" href="index.html">질문방</a><button id="meBtn" class="ghost" type="button"></button></div>
+</header>
+<div id="demoBar" class="demobar" hidden>체험 모드입니다. 응시 기록은 이 브라우저에만 저장돼요.</div>
+<main id="view"></main>
+
+<dialog id="profileDlg">
+  <form method="dialog" id="profileForm">
+    <h2>응시자 정보</h2>
+    <p class="hint">학번과 이름은 <b>선생님만</b> 볼 수 있어요. 결과지에 이 이름이 인쇄됩니다.</p>
+    <label>학번<input name="sid" inputmode="numeric" maxlength="10" placeholder="예: 20315" required></label>
+    <label>이름<input name="name" maxlength="20" placeholder="예: 홍길동" required></label>
+    <button class="primary" type="submit">저장</button>
+  </form>
+</dialog>
+<dialog id="submitDlg">
+  <form method="dialog">
+    <h2 id="sdTitle">제출할까요?</h2>
+    <p id="sdMsg" class="hint"></p>
+    <div class="dlgbtns"><button class="ghost" value="no" type="submit">더 풀기</button><button class="primary" value="yes" type="submit">제출하기</button></div>
+  </form>
+</dialog>
+<script type="module" src="js/exam.js"></script>
+</body>
+</html>

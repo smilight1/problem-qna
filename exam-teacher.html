@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>교사용 · 모의시험 결과</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b2640%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23ffd678%27 font-family=%27sans-serif%27%3E?%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="teacher examt">
+<header class="top">
+  <div class="brand"><span class="logo">T</span><div><h1>모의시험 결과</h1><p id="appSub"></p></div></div>
+  <div class="topright"><span id="live" class="live off">연결 중</span><a class="ghost btn" href="teacher.html">질문 모니터</a><a class="ghost btn" href="exam.html" target="_blank" rel="noopener">학생 응시 화면</a><button id="outBtn" class="ghost" type="button" hidden>로그아웃</button></div>
+</header>
+<div id="demoBar" class="demobar" hidden>체험 모드입니다. 예시 응시 기록(학생 8명)이 들어 있습니다.</div>
+<section id="gate" class="gate" hidden><div class="card"><h2>교사 로그인</h2><p id="gateMsg">등록된 교사 Google 계정으로 로그인하세요.</p><button id="loginBtn" class="primary" type="button">Google 계정으로 로그인</button></div></section>
+
+<div id="dash" hidden>
+  <nav class="sets" id="examTabs" aria-label="시험"></nav>
+  <section class="kpis k5" id="kpis"></section>
+  <nav class="tabs" id="tabs">
+    <button data-tab="students" class="on" type="button">응시 결과</button>
+    <button data-tab="items" type="button">문항 분석</button>
+    <button data-tab="pdf" type="button">결과지 PDF</button>
+  </nav>
+  <main id="tab-students"><div class="card"><div class="tablewrap"><table id="stuTable" class="extable"></table></div></div>
+    <p class="hint tnote">점수 칸을 누르면 그 학생의 답안을 볼 수 있습니다. 실시간으로 갱신됩니다.</p><div id="detail"></div></main>
+  <main id="tab-items" hidden>
+    <div class="statgrid">
+      <section class="card"><h3>정답률이 낮은 문항 <small>1차 시도 기준</small></h3><div id="hardItems"></div></section>
+      <section class="card"><h3>‘모름’이 많은 문항 <small>1차 시도 기준</small></h3><div id="unkItems"></div></section>
+      <section class="card wide"><h3>문항별 분석 <small id="itemSortHint"></small></h3>
+        <div class="filters"><label><input type="radio" name="isort" value="no" checked> 번호순</label><label><input type="radio" name="isort" value="hard"> 어려운 순</label><label><input type="radio" name="isort" value="unk"> 모름 많은 순</label></div>
+        <div class="tablewrap"><table id="itemTable" class="extable"></table></div></section>
+    </div></main>
+  <main id="tab-pdf" hidden>
+    <div class="card export">
+      <h3>학생별 결과지</h3>
+      <p class="hint">학생 한 명당 A4 한 쪽입니다. 1~3차 점수, 문항별 ○✕, 정답, 복습할 쪽이 들어갑니다. 인쇄해서 나눠 주거나 학생별로 따로 받을 수 있습니다.</p>
+      <div class="pdfrow"><button id="pdfAll" class="primary" type="button">전체 학생 결과지 PDF (한 파일)</button><select id="pdfOne" aria-label="학생 선택"></select><button id="pdfOneBtn" class="ghost" type="button">이 학생만 PDF</button></div>
+      <h3>학급 분석 보고서</h3>
+      <p class="hint">평균, 점수 분포, 정답률이 낮은 문항, ‘모름’이 많은 문항, 문항별 분석표, 학생별 점수표가 들어갑니다.</p>
+      <div class="pdfrow"><button id="pdfClass" class="primary" type="button">학급 분석 보고서 PDF</button></div>
+      <p class="hint">PDF가 내려받아지지 않으면: <button id="printAll" class="link" type="button">학생 결과지 인쇄</button> · <button id="printClass" class="link" type="button">학급 보고서 인쇄</button> 를 누르고 인쇄 창에서 ‘PDF로 저장’을 고르세요.</p>
+      <p class="hint">내려받기 전에 확인: <button id="pvStudent" class="link" type="button">학생 결과지 화면에서 보기</button> · <button id="pvClass" class="link" type="button">학급 보고서 화면에서 보기</button></p>
+      <p id="pdfMsg" class="hint"></p>
+    </div>
+    <div id="pdfPreview" class="pdfpreview"></div>
+    <div class="card export"><h3>시험 열기·닫기</h3><p class="hint">닫으면 학생이 새로 응시할 수 없습니다(이미 낸 결과는 볼 수 있음).</p><div id="openBox" class="pdfrow"></div></div>
+  </main>
+</div>
+<script type="module" src="js/exam-teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ★ 교사 Google 계정 이메일을 소문자로 적으세요. (js/config.js 의 TEACHER_EMAILS 와 같게)
+    function teacherEmails() {
+      return ['teacher@example.com'];
+    }
+
+    function signedIn() { return request.auth != null; }
+    function isTeacher() {
+      return signedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in teacherEmails();
+    }
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+    function validPost(d) {
+      return d.uid == request.auth.uid
+        && d.kind in ['q', 'a']
+        && d.text is string && d.text.size() > 0 && d.text.size() <= 3000
+        && d.nick is string && d.nick.size() <= 20
+        && d.setId is string && d.setId.size() <= 20
+        && d.probId is string && d.probId.size() <= 20
+        && d.hidden == false
+        && d.createdAt == request.time
+        && (d.role == 'teacher' ? isTeacher() : d.role in ['student', 'ai'])
+        && (d.kind == 'q'
+              ? (d.role == 'student' && d.me2 is list && d.me2.size() == 0 && d.solved == false)
+              : (d.parentId is string && d.parentId.size() <= 40))
+        && (!('searchHtml' in d) || (d.searchHtml is string && d.searchHtml.size() <= 20000))
+        && (!('sources' in d) || (d.sources is list && d.sources.size() <= 5));
+    }
+    // '나도 궁금해요': 자기 자신만 넣거나 뺄 수 있음
+    function validMe2() {
+      return changedOnly(['me2'])
+        && request.resource.data.me2 is list
+        && request.resource.data.me2.toSet().difference(resource.data.me2.toSet()).hasOnly([request.auth.uid])
+        && resource.data.me2.toSet().difference(request.resource.data.me2.toSet()).hasOnly([request.auth.uid]);
+    }
+
+    // 질문·답변: 로그인(학생은 익명 로그인)한 사람은 모두 읽을 수 있음
+    match /posts/{postId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validPost(request.resource.data);
+      allow update: if isTeacher()
+        || (signedIn() && validMe2())
+        || (signedIn() && resource.data.uid == request.auth.uid
+            && changedOnly(['solved', 'type', 'concept', 'aiStatus']));
+      allow delete: if isTeacher();
+    }
+
+    // 학번·이름: 본인과 교사만 읽을 수 있음
+    match /authors/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isTeacher());
+      allow list: if isTeacher();
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.sid is string && request.resource.data.sid.size() <= 10
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 12;
+    }
+    // 모의시험 응시 기록: 문서 이름이 "학생uid_시험_차수" → 시험마다 3번까지만, 순서대로, 고칠 수 없음
+    function examOpen(examId) {
+      return !exists(/databases/$(database)/documents/settings/exams)
+        || !(examId in get(/databases/$(database)/documents/settings/exams).data)
+        || get(/databases/$(database)/documents/settings/exams).data[examId].closed != true;
+    }
+    match /attempts/{attemptId} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isTeacher());
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.examId is string && request.resource.data.examId.size() <= 20
+        && request.resource.data.n in [1, 2, 3]
+        && attemptId == request.auth.uid + '_' + request.resource.data.examId + '_' + string(request.resource.data.n)
+        && (request.resource.data.n == 1
+            || exists(/databases/$(database)/documents/attempts/$(request.auth.uid + '_' + request.resource.data.examId + '_' + string(request.resource.data.n - 1))))
+        && request.resource.data.answers is map && request.resource.data.answers.size() <= 60
+        && request.resource.data.correct is int && request.resource.data.total is int && request.resource.data.unknown is int
+        && request.resource.data.createdAt == request.time
+        && examOpen(request.resource.data.examId);
+      allow update: if false;
+      allow delete: if isTeacher();
+    }
+
+    // 시험 열기·닫기 설정: 교사만 바꿀 수 있음
+    match /settings/{docId} {
+      allow read: if signedIn();
+      allow write: if isTeacher();
+    }
+  }
+}

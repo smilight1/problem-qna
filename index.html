@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합과학2 질문방</title>
+<meta name="description" content="문제를 보고 궁금한 점을 질문하고, 친구들의 질문에 답해 보세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b2640%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23ffd678%27 font-family=%27sans-serif%27%3E?%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="student">
+<header class="top">
+  <div class="brand"><span class="logo">?</span><div><h1 id="appTitle">통합과학2 질문방</h1><p id="appSub"></p></div></div>
+  <div class="topright"><a class="ghost btn" href="exam.html">모의시험</a><button id="meBtn" class="ghost" type="button"></button></div>
+</header>
+<div id="demoBar" class="demobar" hidden>체험 모드입니다. 글은 이 브라우저에만 저장되고 다른 사람에게 보이지 않아요.</div>
+
+<nav class="sets" id="setTabs" aria-label="문제 세트"></nav>
+<nav class="views" aria-label="보기 방식">
+  <button data-view="prob" class="on" type="button">문제별로 보기</button>
+  <button data-view="feed" type="button">전체 질문 <span id="waitCnt" class="cnt"></span></button>
+</nav>
+
+<main id="probView">
+  <section class="picker">
+    <h2>문제를 고르세요 <small>숫자 옆 빨간 점은 질문 개수예요</small></h2>
+    <div id="probGrid" class="grid"></div>
+  </section>
+  <section class="work">
+    <article class="card problem" id="probCard"></article>
+    <article class="card qna" id="qnaCard"></article>
+  </section>
+</main>
+<main id="feedView" hidden>
+  <div class="feedbar">
+    <label><input type="checkbox" id="onlyWait"> 답변을 기다리는 질문만</label>
+    <label><input type="checkbox" id="onlySet"> 지금 세트만</label>
+  </div>
+  <div id="feedList" class="feed"></div>
+</main>
+
+<dialog id="profileDlg">
+  <form method="dialog" id="profileForm">
+    <h2>처음 오셨네요!</h2>
+    <p class="hint">학번과 이름은 <b>선생님만</b> 볼 수 있어요. 친구들에게는 아래 ‘별명’만 보입니다.</p>
+    <label>학번<input name="sid" inputmode="numeric" maxlength="10" placeholder="예: 20315" required></label>
+    <label>이름<input name="name" maxlength="20" placeholder="예: 홍길동" required></label>
+    <label>별명 <small>(비우면 ‘익명’)</small><input name="nick" maxlength="12" placeholder="예: 과학왕"></label>
+    <button class="primary" type="submit">시작하기</button>
+  </form>
+</dialog>
+<script type="module" src="js/student.js"></script>
+</body>
+</html>

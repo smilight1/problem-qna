@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>교사용 · 통합과학2 질문방</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b2640%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23ffd678%27 font-family=%27sans-serif%27%3E?%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="teacher">
+<header class="top">
+  <div class="brand"><span class="logo">T</span><div><h1>교사용 모니터</h1><p id="appSub"></p></div></div>
+  <div class="topright"><span id="live" class="live off">연결 중</span><label class="snd"><input type="checkbox" id="sound"> 새 질문 알림음</label><a class="ghost btn" href="exam-teacher.html">모의시험 결과</a><a class="ghost btn" href="index.html" target="_blank" rel="noopener">학생 화면 열기</a><button id="outBtn" class="ghost" type="button" hidden>로그아웃</button></div>
+</header>
+<div id="demoBar" class="demobar" hidden>체험 모드입니다. 예시 질문이 들어 있고, 글은 이 브라우저에만 저장됩니다. <button id="resetDemo" type="button" class="link">예시로 되돌리기</button></div>
+
+<section id="gate" class="gate" hidden>
+  <div class="card">
+    <h2>교사 로그인</h2>
+    <p id="gateMsg">등록된 교사 Google 계정으로 로그인하세요.</p>
+    <button id="loginBtn" class="primary" type="button">Google 계정으로 로그인</button>
+  </div>
+</section>
+
+<div id="dash" hidden>
+  <section class="kpis" id="kpis"></section>
+  <nav class="tabs" id="tabs">
+    <button data-tab="feed" class="on" type="button">실시간 질문</button>
+    <button data-tab="stats" type="button">어려워하는 부분 분석</button>
+    <button data-tab="students" type="button">학생별 참여</button>
+    <button data-tab="export" type="button">데이터 내보내기</button>
+  </nav>
+
+  <main id="tab-feed">
+    <div class="filters">
+      <select id="fSet" aria-label="세트"></select>
+      <select id="fType" aria-label="질문 유형"></select>
+      <select id="fState" aria-label="상태">
+        <option value="">모든 상태</option><option value="wait">답변 없음</option><option value="noteacher">교사 답변 없음</option><option value="open">미해결</option><option value="hidden">숨긴 글</option>
+      </select>
+      <input id="fText" type="search" placeholder="질문·이름·학번 검색" aria-label="검색">
+      <span id="fCount" class="hint"></span>
+    </div>
+    <div id="tfeed" class="tfeed"></div>
+  </main>
+
+  <main id="tab-stats" hidden>
+    <div class="statgrid">
+      <section class="card wide"><h3>학생들이 어려워하는 문제 <small>점수 = 질문 수×2 + ‘나도 궁금해요’ 수 + 미해결 질문 수</small></h3><div id="hard"></div></section>
+      <section class="card wide"><h3>문제별 질문 지도 <small>색이 진할수록 질문이 많은 문제입니다. 칸을 누르면 그 문제의 질문만 봅니다.</small></h3><div id="heat"></div></section>
+      <section class="card"><h3>질문 유형 <small>자동 분류</small></h3><div id="types"></div></section>
+      <section class="card"><h3>개념별 질문 수</h3><div id="concepts"></div></section>
+      <section class="card"><h3>질문에 자주 나온 낱말</h3><div id="words" class="words"></div></section>
+      <section class="card"><h3>시간대별 질문 <small>최근 12시간</small></h3><div id="timeline" class="timeline"></div></section>
+      <section class="card wide"><h3>AI 요약 <small>지금까지의 질문을 읽고 어려워하는 부분을 정리합니다</small></h3>
+        <div class="aisum"><button id="sumBtn" class="primary" type="button">요약 만들기</button><span id="sumHint" class="hint"></span></div><div id="sumOut" class="sumout"></div></section>
+    </div>
+  </main>
+
+  <main id="tab-students" hidden><div class="card"><div class="tablewrap"><table id="stuTable"></table></div></div></main>
+
+  <main id="tab-export" hidden>
+    <div class="card export">
+      <h3>질문·답변 데이터 내려받기</h3>
+      <p class="hint">학번·이름, 문제, 질문 유형, 질문과 답변 내용, 시각이 모두 들어 있습니다. 엑셀·한셀에서 바로 열립니다.</p>
+      <button id="csvBtn" class="primary" type="button">CSV 내려받기 (엑셀용)</button>
+      <button id="jsonBtn" class="ghost" type="button">JSON 백업 내려받기</button>
+    </div>
+  </main>
+</div>
+<script type="module" src="js/teacher.js"></script>
+</body>
+</html>
