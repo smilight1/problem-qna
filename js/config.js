@@ -6,12 +6,12 @@
 // [1] Firebase 콘솔 → 프로젝트 설정 → 내 앱(웹) → "firebaseConfig" 값을 그대로 붙여 넣습니다.
 //     비워 두면 "체험 모드"(이 브라우저에만 저장, 다른 사람과 공유 안 됨)로 열립니다.
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyDMf2J2VqOX69oZ0OHDsgwLuxoq3x0pjNw",
+  authDomain: "problem-qna.firebaseapp.com",
+  projectId: "problem-qna",
+  storageBucket: "problem-qna.firebasestorage.app",
+  messagingSenderId: "266675434474",
+  appId: "1:266675434474:web:0f4ba5871a698f45267893"
 };
 
 // [2] 교사용 화면에 들어올 수 있는 Google 계정 이메일.
